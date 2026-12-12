@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: yifan-translation-studio
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: NO_OPEN
+        value: "1"
+      - key: NODE_ENV
+        value: production
